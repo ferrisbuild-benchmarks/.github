@@ -24,13 +24,25 @@ Every benchmark repository follows the same transparent rules:
 2. **Public CI runs:** GitHub Actions workflows run publicly on a dedicated `bazel-benchmark` branch connected via OIDC to [FerrisBuild](https://app.ferris.build).
 3. **Honest numbers:** we publish both **cold builds** and **typical warm incremental PR builds** (1-file edit), alongside the upstream GitHub Actions wall-clock baseline and direct BES links.
 
-## Active & Planned Benchmarks
+## Bazelized Benchmark Repositories
 
-| Upstream Repository | Stack | Upstream CI Baseline | Bazel + FerrisBuild Status |
+| Benchmark Fork | Upstream | Stack | Target Bazel Setup |
 | :--- | :--- | :--- | :--- |
-| `mattermost/mattermost` | Go + React/TypeScript + OCI | ~17 min (`server-ci`) + ~17 min (`webapp-ci`) | In preparation (`rules_go` + `rules_vite` + `rules_oci`) |
-| `foxglove/foxglove-sdk` | Rust + C/C++ + Python (PyO3) + ROS 2 + WASM | ~25 min (`C/C++`) + ~17 min (`Python`) | Planned (`rules_rust` + `rules_cc` + `rules_py` PyO3) |
-| `truora/minidyn` | Go + Docker / testcontainers | Standard GHA `ubuntu-latest` | Planned (`rules_go` + remote cache) |
+| [mattermost](https://github.com/ferrisbuild-benchmarks/mattermost) | `mattermost/mattermost` | Go + React/TypeScript + OCI | `rules_go` + `rules_vite` + `rules_oci` |
+| [mattermost-desktop](https://github.com/ferrisbuild-benchmarks/mattermost-desktop) | `mattermost/desktop` | Electron + TypeScript + Native Addons | Bazel JS/TS + native C/C++ |
+| [mattermost-mobile](https://github.com/ferrisbuild-benchmarks/mattermost-mobile) | `mattermost/mattermost-mobile` | React Native (iOS / Android) | `rules_react_native` + `rules_gradle` |
+| [mattermost-plugin-calls](https://github.com/ferrisbuild-benchmarks/mattermost-plugin-calls) | `mattermost/mattermost-plugin-calls` | Go + TypeScript (WebRTC) | `rules_go` + `rules_vite` |
+| [mattermost-plugin-boards](https://github.com/ferrisbuild-benchmarks/mattermost-plugin-boards) | `mattermost/mattermost-plugin-boards` | Go + TypeScript | `rules_go` + JS/TS |
+| [onlyoffice-mattermost](https://github.com/ferrisbuild-benchmarks/onlyoffice-mattermost) | `ONLYOFFICE/onlyoffice-mattermost` | Go + TypeScript | `rules_go` + JS/TS |
+| [mail2most](https://github.com/ferrisbuild-benchmarks/mail2most) | `Virtomize/mail2most` | Go | `rules_go` + `rules_oci` |
+| [criu](https://github.com/ferrisbuild-benchmarks/criu) | `checkpoint-restore/criu` | C (Linux checkpoint/restore) | `rules_cc` (hermetic C + protobuf-c) |
+
+## Upcoming Benchmarks
+
+| Upstream Repository | Stack | Focus |
+| :--- | :--- | :--- |
+| `foxglove/foxglove-sdk` | Rust + C/C++ + Python (PyO3) + ROS 2 + WASM | `rules_rust` + `rules_cc` + `rules_py` (PyO3) |
+| `truora/minidyn` | Go + Docker / testcontainers | `rules_go` + remote cache |
 
 ---
 
