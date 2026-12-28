@@ -35,7 +35,6 @@ Every benchmark repository follows the same transparent rules:
 | [mattermost-plugin-boards](https://github.com/ferrisbuild-benchmarks/mattermost-plugin-boards) | `mattermost/mattermost-plugin-boards` | Go + TypeScript | `rules_go` + JS/TS |
 | [onlyoffice-mattermost](https://github.com/ferrisbuild-benchmarks/onlyoffice-mattermost) | `ONLYOFFICE/onlyoffice-mattermost` | Go + TypeScript | `rules_go` + JS/TS |
 | [mail2most](https://github.com/ferrisbuild-benchmarks/mail2most) | `Virtomize/mail2most` | Go | `rules_go` + `rules_oci` |
-| [criu](https://github.com/ferrisbuild-benchmarks/criu) | `checkpoint-restore/criu` | C (Linux checkpoint/restore) | `rules_cc` (hermetic C + protobuf-c) |
 
 ## Upcoming Benchmarks
 
