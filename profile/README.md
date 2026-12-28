@@ -1,0 +1,37 @@
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/ferrisbuild/.github/main/profile/logo-3d.png" alt="FerrisBuild Benchmarks" width="92" />
+
+# FerrisBuild Benchmarks
+
+**Reproducible Bazel + FerrisBuild CI benchmarks on real-world open-source repositories.**
+
+[![FerrisBuild](https://img.shields.io/badge/FerrisBuild-MIT-ea580c?style=flat-square)](https://github.com/ferrisbuild/ferrisbuild)
+[![Cloud UI](https://img.shields.io/badge/BES_UI-app.ferris.build-0f172a?style=flat-square)](https://app.ferris.build)
+[![Website](https://img.shields.io/badge/web-ferris.build-475569?style=flat-square)](https://ferris.build)
+
+</div>
+
+---
+
+> **Note:** Every repository in this organization is an **unofficial proof of concept** built strictly to measure reproducible Bazel builds, remote caching, and remote execution (RBE) with [FerrisBuild](https://github.com/ferrisbuild/ferrisbuild). All credit, trademarks, and original licenses belong to their respective upstream projects. These are **not** competing forks.
+
+## Benchmark Methodology
+
+Every benchmark repository follows the same transparent rules:
+
+1. **Clean upstream base:** forked directly from a pinned commit of the public upstream repository with zero proprietary code added.
+2. **Public CI runs:** GitHub Actions workflows run publicly on a dedicated `bazel-benchmark` branch connected via OIDC to [FerrisBuild](https://app.ferris.build).
+3. **Honest numbers:** we publish both **cold builds** and **typical warm incremental PR builds** (1-file edit), alongside the upstream GitHub Actions wall-clock baseline and direct BES links.
+
+## Active & Planned Benchmarks
+
+| Upstream Repository | Stack | Upstream CI Baseline | Bazel + FerrisBuild Status |
+| :--- | :--- | :--- | :--- |
+| `mattermost/mattermost` | Go + React/TypeScript + OCI | ~17 min (`server-ci`) + ~17 min (`webapp-ci`) | In preparation (`rules_go` + `rules_vite` + `rules_oci`) |
+| `foxglove/foxglove-sdk` | Rust + C/C++ + Python (PyO3) + ROS 2 + WASM | ~25 min (`C/C++`) + ~17 min (`Python`) | Planned (`rules_rust` + `rules_cc` + `rules_py` PyO3) |
+| `truora/minidyn` | Go + Docker / testcontainers | Standard GHA `ubuntu-latest` | Planned (`rules_go` + remote cache) |
+
+---
+
+Want to benchmark your own repository (on `app.ferris.build` in 5 minutes via OIDC, or inside your own AWS/GCP VPC)? Visit [ferris.build](https://ferris.build) or open an issue in [ferrisbuild/ferrisbuild](https://github.com/ferrisbuild/ferrisbuild).
