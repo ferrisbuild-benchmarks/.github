@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/ferrisbuild/.github/main/profile/logo-3d.png" alt="FerrisBuild Benchmarks" width="92" />
+<img src="https://raw.githubusercontent.com/ferrisbuild-benchmarks/.github/main/profile/logo-3d.png" alt="FerrisBuild Benchmarks" width="92" />
 
 # FerrisBuild Benchmarks
 
